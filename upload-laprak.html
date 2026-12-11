@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Upload laprak ke GitHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--sea:light-dark(#bfe3ee,#123441);--ink:light-dark(#13242e,#e8f0f2);--mut:light-dark(#4d5e66,#9fb3bb);--line:light-dark(#d5d9cf,#24414d);--acc:#d6127e;--br:light-dark(#a8551b,#e39a5f);--card:light-dark(#ffffff,#102630)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--sea);padding:28px 16px 20px}
+header div,main{max-width:980px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 8px;font-weight:800}
+header p{margin:0;color:var(--mut);max-width:62ch}
+main{padding:20px 16px 60px;display:grid;gap:20px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}}
+#drop{border:3px dashed var(--br);border-radius:14px;background:var(--card);min-height:260px;display:grid;place-items:center;text-align:center;padding:24px;cursor:pointer;transition:background .15s}
+#drop.over{background:var(--sea)}
+#drop b{display:block;font-size:22px;font-weight:800;margin:10px 0 4px}
+#drop svg{width:64px;height:64px;color:var(--br)}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+h2{font-size:18px;margin:0 0 12px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+label.ck{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:15px}
+small{color:var(--mut);font-size:13px;display:block}
+input[type=text],input[type=password]{width:100%;font:16px Overpass,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input:focus-visible,button:focus-visible,#drop:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input[type=checkbox]{width:20px;height:20px;margin-top:2px;accent-color:var(--acc)}
+button{font:800 17px Overpass,sans-serif;min-height:48px;width:100%;margin-top:16px;border:0;border-radius:10px;background:var(--acc);color:#fff;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+#list{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto;font-size:14px}
+#list li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line)}
+#list li span:first-child{overflow-wrap:anywhere}
+#list li.junk{color:var(--mut);text-decoration:line-through}
+#list li span:last-child{color:var(--mut);flex:none}
+#log{font:13px/1.5 ui-monospace,monospace;white-space:pre-wrap;background:var(--bg);border-radius:8px;padding:10px;max-height:220px;overflow:auto;margin-top:12px}
+#log:empty{display:none}
+.ok{color:light-dark(#1d7a3a,#6fd68f);font-weight:600}.err{color:var(--acc);font-weight:600}
+a{color:var(--acc)}
+.full{grid-column:1/-1}
+@media(prefers-reduced-motion:reduce){#drop{transition:none}}
+</style>
+</head>
+<body>
+<header><div>
+<h1>Upload laprak ke GitHub</h1>
+<p>Taruh .zip dari Overleaf (Menu → Download → Source) di sini, lalu klik Push. Commit-nya atas nama akunmu, jadi masuk ke grafik kontribusi.</p>
+</div></header>
+<main>
+<div>
+  <div id="drop" tabindex="0" role="button" aria-label="Pilih atau taruh file zip">
+    <div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 17v-6"/><path d="m9 13 3-3 3 3"/></svg>
+      <b>Taruh file .zip di sini</b>
+      <small>atau klik untuk memilih. File .tex, gambar, dan file lain juga bisa langsung ditaruh.</small>
+    </div>
+  </div>
+  <input type="file" id="pick" accept=".zip,.tex,.bib,.cls,.sty,.png,.jpg,.jpeg,.pdf,.eps,.svg,.txt,.csv" multiple hidden>
+  <section style="margin-top:20px">
+    <h2 id="sum">Belum ada file</h2>
+    <ul id="list"></ul>
+  </section>
+</div>
+<section>
+  <h2>Pengaturan</h2>
+  <label for="token">Token GitHub</label>
+  <input type="password" id="token" autocomplete="off" placeholder="github_pat_…">
+  <small>Buat di GitHub: Settings → Developer settings → Fine-grained tokens. Pilih repo laprak saja, beri izin <i>Contents: Read and write</i>.</small>
+  <label class="ck"><input type="checkbox" id="remember"> Ingat token di browser ini</label>
+
+  <label for="repo">Repo (pemilik/nama)</label>
+  <input type="text" id="repo" value="bariqpriyadi/laprak-bariq">
+
+  <label for="folder">Folder tujuan di repo</label>
+  <input type="text" id="folder" placeholder="mis. modul-1">
+  <small>Otomatis diisi dari nama zip. Kosongkan untuk menaruh di root repo.</small>
+
+  <label for="branch">Branch</label>
+  <input type="text" id="branch" placeholder="kosongkan = branch default">
+
+  <label for="msg">Pesan commit</label>
+  <input type="text" id="msg" placeholder="Update laprak">
+
+  <label class="ck"><input type="checkbox" id="junk" checked> Abaikan file sisa kompilasi (.aux, .log, .synctex.gz, …)</label>
+  <label class="ck"><input type="checkbox" id="sync" checked> Hapus file lama di folder itu yang sudah tidak ada di zip</label>
+
+  <button id="go" disabled>Push ke GitHub</button>
+  <div id="log" aria-live="polite"></div>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const JUNK=/\.(aux|log|out|toc|lof|lot|fls|fdb_latexmk|synctex\.gz|synctex|bbl|blg|bcf|run\.xml|nav|snm|vrb|xdv|dvi)$/i;
+const SKIP=/(^|\/)(__MACOSX|\.DS_Store|Thumbs\.db|\.git)(\/|$)/;
+let files=[];
+
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+if(store.get('lp_token')){$('token').value=store.get('lp_token');$('remember').checked=true}
+if(store.get('lp_repo'))$('repo').value=store.get('lp_repo');
+
+const kb=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const log=(t,cls)=>{const d=document.createElement('div');if(cls)d.className=cls;d.textContent=t;$('log').append(d);$('log').scrollTop=1e9};
+const isJunk=p=>$('junk').checked&&JUNK.test(p);
+const keep=()=>files.filter(f=>!isJunk(f.path));
+
+function render(){
+  const k=keep();
+  $('sum').textContent=files.length?`${k.length} file akan di-push`+(files.length>k.length?` (${files.length-k.length} diabaikan)`:''):'Belum ada file';
+  $('list').innerHTML=files.map(f=>`<li class="${isJunk(f.path)?'junk':''}"><span>${esc(f.path)}</span><span>${kb(f.data.length)}</span></li>`).join('');
+  $('go').disabled=!k.length;
+}
+
+async function load(list){
+  files=[];$('log').textContent='';
+  for(const f of list){
+    if(/\.zip$/i.test(f.name)){
+      const z=await JSZip.loadAsync(f);const out=[];
+      for(const [p,e] of Object.entries(z.files)){if(!e.dir&&!SKIP.test(p))out.push({path:p,data:await e.async('uint8array')})}
+      const tops=new Set(out.map(x=>x.path.split('/')[0]));
+      if(tops.size===1&&out.every(x=>x.path.includes('/')))out.forEach(x=>x.path=x.path.slice(x.path.indexOf('/')+1));
+      files.push(...out);
+      if(!$('folder').value)$('folder').value=f.name.replace(/\.zip$/i,'').trim().replace(/\s+/g,'-').replace(/[^\w.-]/g,'');
+    }else if(!SKIP.test(f.name)){
+      files.push({path:f.name,data:new Uint8Array(await f.arrayBuffer())});
+    }
+  }
+  files.sort((a,b)=>a.path.localeCompare(b.path));
+  if(!$('msg').value)$('msg').value='Update '+($('folder').value||'laprak');
+  render();
+}
+
+function b64(u8){let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)}
+
+let token='';
+async function gh(path,opt={}){
+  const r=await fetch('https://api.github.com'+path,{method:opt.method||'GET',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})},body:opt.body?JSON.stringify(opt.body):undefined});
+  const t=await r.text();let j={};try{j=t?JSON.parse(t):{}}catch{}
+  if(!r.ok){const e=new Error(j.message||('HTTP '+r.status));e.status=r.status;throw e}
+  return j;
+}
+
+async function pool(items,n,fn){let i=0;const run=async()=>{while(i<items.length){const k=i++;await fn(items[k],k)}};await Promise.all(Array.from({length:Math.min(n,items.length)},run))}
+
+async function push(){
+  token=$('token').value.trim();
+  const R=$('repo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/+$/,'');
+  if(!token){log('Isi token GitHub dulu.','err');return}
+  if(!/^[\w.-]+\/[\w.-]+$/.test(R)){log('Format repo harus pemilik/nama.','err');return}
+  store.set('lp_token',$('remember').checked?token:null);store.set('lp_repo',R);
+  const prefix=$('folder').value.trim().replace(/^\/+|\/+$/g,'');
+  const pre=prefix?prefix+'/':'';
+  const msg=$('msg').value.trim()||'Update laprak';
+  const k=keep();
+  $('go').disabled=true;$('log').textContent='';
+  try{
+    log('Membaca repo…');
+    const repo=await gh(`/repos/${R}`);
+    const branch=$('branch').value.trim()||repo.default_branch;
+    if(branch!==repo.default_branch)log(`Catatan: branch default repo ini "${repo.default_branch}". Commit di "${branch}" baru dihitung kontribusi setelah di-merge.`);
+    let head;
+    try{head=await gh(`/repos/${R}/git/ref/heads/${branch}`)}
+    catch(e){
+      if(e.status===409){
+        log('Repo masih kosong, membuat commit pertama (README)…');
+        await gh(`/repos/${R}/contents/README.md`,{method:'PUT',body:{message:'Inisialisasi repo',branch,content:b64(new TextEncoder().encode(`# ${repo.name}\n\nKumpulan laporan praktikum.\n`))}});
+        head=await gh(`/repos/${R}/git/ref/heads/${branch}`);
+      }else if(e.status===404)throw new Error(`Branch "${branch}" tidak ditemukan.`);
+      else throw e;
+    }
+    const parent=head.object.sha;
+    const base=(await gh(`/repos/${R}/git/commits/${parent}`)).tree.sha;
+    const items=new Array(k.length);let done=0;
+    await pool(k,4,async(f,i)=>{
+      const b=await gh(`/repos/${R}/git/blobs`,{method:'POST',body:{content:b64(f.data),encoding:'base64'}});
+      items[i]={path:pre+f.path,mode:'100644',type:'blob',sha:b.sha};
+      log(`Upload ${++done}/${k.length}: ${f.path}`);
+    });
+    if($('sync').checked&&pre){
+      const t=await gh(`/repos/${R}/git/trees/${base}?recursive=1`);
+      const now=new Set(items.map(x=>x.path));
+      for(const e of t.tree)if(e.type==='blob'&&e.path.startsWith(pre)&&!now.has(e.path)){items.push({path:e.path,mode:e.mode,type:'blob',sha:null});log('Hapus: '+e.path)}
+    }
+    const tree=await gh(`/repos/${R}/git/trees`,{method:'POST',body:{base_tree:base,tree:items}});
+    if(tree.sha===base){log('Tidak ada perubahan, isi repo sudah sama. Tidak ada commit baru.','ok');return}
+    const c=await gh(`/repos/${R}/git/commits`,{method:'POST',body:{message:msg,tree:tree.sha,parents:[parent]}});
+    await gh(`/repos/${R}/git/refs/heads/${branch}`,{method:'PATCH',body:{sha:c.sha}});
+    log('Berhasil! Commit '+c.sha.slice(0,7)+' ke '+branch+'.','ok');
+    const a=document.createElement('a');a.href=c.html_url||`https://github.com/${R}/commit/${c.sha}`;a.target='_blank';a.rel='noopener';a.textContent='Lihat commit di GitHub →';
+    $('log').append(a);
+  }catch(e){
+    const m=e.status===401?'Token tidak valid atau sudah kedaluwarsa.':e.status===403||e.status===404?'Token tidak punya akses tulis ke repo ini (cek izin Contents: Read and write).':e.message;
+    log('Gagal: '+m,'err');
+  }finally{$('go').disabled=!keep().length}
+}
+
+const drop=$('drop');
+drop.addEventListener('click',()=>$('pick').click());
+drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('pick').click()}});
+['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>load([...e.dataTransfer.files]).catch(err=>log('Gagal membaca file: '+err.message,'err')));
+$('pick').addEventListener('change',e=>{load([...e.target.files]).catch(err=>log('Gagal membaca file: '+err.message,'err'));e.target.value=''});
+$('junk').addEventListener('change',render);
+$('go').addEventListener('click',push);
+}
+</script>
+</body>
+</html>
