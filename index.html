@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0f1a">
-<title>Arsip Laprak Bariq ⚡</title>
+<title>PUSAT LAPRAK BARIQ ⚡</title>
 <meta name="description" content="Arsip laporan praktikum Bariq, dikelompokkan per mata kuliah. Bisa di-preview dan diunduh.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
@@ -49,14 +49,20 @@ canvas.page{display:block;width:100%;height:auto;background:#fff;border-radius:6
 pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:13px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 .note{background:var(--card);border-left:4px solid var(--acc);border-radius:8px;padding:12px 14px;margin-bottom:14px}
 .files{list-style:none;padding:0;margin:0 0 14px;font-size:14px;color:var(--mut)}
-footer{padding-block:20px 40px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer{margin-top:20px;border-top:2px solid var(--acc);background:#080b14;color:var(--mut);font-size:14px;padding:28px 0 0}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px}
+footer b{display:block;color:var(--ink);margin-bottom:6px}
+footer .fb{color:var(--acc);font-size:18px;font-weight:800}
+footer a{display:block;min-height:32px;line-height:32px}
+footer p{margin:0 0 6px}
+.fbot{border-top:1px solid var(--line);margin-top:22px;padding-block:14px 28px;font-size:13px}
 @media(max-width:600px){.bar{position:static}.acts{width:100%}.acts>*{flex:1 1 auto;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<h1>Arsip Laprak Bariq <span>⚡</span></h1>
+<h1>PUSAT LAPRAK BARIQ <span>⚡</span></h1>
 <p class="chant">SETRUM, SETRUM, SETRUM, ELEKTRO JAYA⚡⚡⚡</p>
 <p>Buat adik tingkat: silakan dijadikan referensi ❤️⭐ Jangan copas mentah-mentah ya, asisten praktikum juga bisa baca.</p>
 <p class="doa">Bismillah semoga S.T. wkwkwkwk</p>
@@ -82,7 +88,14 @@ footer{padding-block:20px 40px;color:var(--mut);font-size:14px;border-top:1px so
   </div>
 </main>
 
-<footer><div class="wrap">Dibuat dengan penuh cinta dan sedikit kurang tidur ❤️⭐ · <a href="upload-laprak.html">Upload laprak (khusus Bariq)</a></div></footer>
+<footer>
+<div class="wrap fgrid">
+  <div><b class="fb">PUSAT LAPRAK BARIQ ⚡</b><p>Dibuat dengan penuh cinta dan sedikit kurang tidur ❤️⭐</p><p id="stat"></p></div>
+  <div><b>Navigasi</b><a href="./">Arsip laprak</a><a href="upload-laprak.html">Upload (khusus Bariq)</a><a href="https://github.com/bariqpriyadi/Laprak-Bariq" target="_blank" rel="noopener">Repo GitHub</a></div>
+  <div><b>Disclaimer</b><p>Laprak di sini bukan jaminan dapat nilai A. Kalau dapat C, itu takdir, bukan salah Bariq ❤️⭐</p></div>
+</div>
+<div class="wrap fbot">© 2026 Bariq · SETRUM, SETRUM, SETRUM, ELEKTRO JAYA⚡⚡⚡</div>
+</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -167,7 +180,7 @@ function open(m,l,push){
   cur={m,l,x};const my=++ticket;
   $('home').hidden=true;$('view').hidden=false;
   $('vMk').textContent=nice(m);$('vLp').textContent=nice(l);
-  document.title=`${nice(l)} · ${nice(m)} · Laprak Bariq ⚡`;
+  document.title=`${nice(l)} · ${nice(m)} · PUSAT LAPRAK BARIQ ⚡`;
   $('dlPdf').hidden=!x.pdf;
   $('gh').href=`https://github.com/${R}/tree/${BR}/${enc(m+'/'+l)}`;
   if(push)history.pushState(null,'','?l='+encodeURIComponent(m+'/'+l));
@@ -176,7 +189,7 @@ function open(m,l,push){
 }
 function close(push){
   ticket++;cur=null;$('view').hidden=true;$('home').hidden=false;$('vBody').innerHTML='';
-  document.title='Arsip Laprak Bariq ⚡';
+  document.title='PUSAT LAPRAK BARIQ ⚡';
   if(push)history.pushState(null,'',location.pathname);
 }
 function route(){
@@ -213,6 +226,8 @@ $('copy').addEventListener('click',async()=>{
     if(!r.ok)throw new Error(r.status===403||r.status===429?'batas akses GitHub tercapai, coba lagi beberapa menit lagi.':'HTTP '+r.status);
     groups=build((await r.json()).tree);
     renderLib();route();
+    const nm=Object.values(groups).filter(o=>Object.keys(o).length).length,nl=Object.values(groups).reduce((a,o)=>a+Object.keys(o).length,0);
+$('stat').textContent=nl?`${nl} laprak · ${nm} mata kuliah · dan masih bertambah ❤️⭐`:'';
   }catch(e){$('lib').innerHTML=`<p class="err">Gagal memuat arsip: ${esc(e.message)}</p>`}
 })();
 }

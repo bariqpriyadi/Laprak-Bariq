@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0f1a">
-<title>Laprak Bariq ⚡</title>
+<title>Upload · PUSAT LAPRAK BARIQ ⚡</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -74,12 +74,20 @@ a{color:var(--acc)}
   #drop{min-height:140px}
   #go:not(:disabled){position:sticky;bottom:12px;box-shadow:0 6px 18px rgb(0 0 0 / .25)}
 }
+.wrap{max-width:1100px;margin:0 auto;padding-inline:16px}
+footer{margin-top:20px;border-top:2px solid var(--acc);background:#080b14;color:var(--mut);font-size:14px;padding:28px 0 0}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px}
+footer b{display:block;color:var(--ink);margin-bottom:6px}
+footer .fb{color:var(--acc);font-size:18px;font-weight:800}
+footer a{display:block;min-height:32px;line-height:32px}
+footer p{margin:0 0 6px}
+.fbot{border-top:1px solid var(--line);margin-top:22px;padding-block:14px 28px;font-size:13px}
 @media(prefers-reduced-motion:reduce){#drop{transition:none}}
 </style>
 </head>
 <body>
 <header><div>
-<h1>Laprak Bariq <span>⚡</span></h1>
+<h1>PUSAT LAPRAK BARIQ <span>⚡</span></h1>
 <p class="chant">SETRUM, SETRUM, SETRUM, ELEKTRO JAYA⚡⚡⚡</p>
 <p id="quip">Bariq sangat senang mengerjakan laprak ❤️⭐ (katanya sih)</p>
 <p class="doa">Bismillah semoga S.T. wkwkwkwk · <a href="./">Lihat arsip publik →</a></p>
@@ -142,6 +150,14 @@ a{color:var(--acc)}
   <div id="lib"><p class="muted">Memuat…</p></div>
 </section>
 </main>
+<footer>
+<div class="wrap fgrid">
+  <div><b class="fb">PUSAT LAPRAK BARIQ ⚡</b><p>Dibuat dengan penuh cinta dan sedikit kurang tidur ❤️⭐</p><p id="stat"></p></div>
+  <div><b>Navigasi</b><a href="./">Arsip laprak</a><a href="upload-laprak.html">Upload (khusus Bariq)</a><a href="https://github.com/bariqpriyadi/Laprak-Bariq" target="_blank" rel="noopener">Repo GitHub</a></div>
+  <div><b>Disclaimer</b><p>Laprak di sini bukan jaminan dapat nilai A. Kalau dapat C, itu takdir, bukan salah Bariq ❤️⭐</p></div>
+</div>
+<div class="wrap fbot">© 2026 Bariq · SETRUM, SETRUM, SETRUM, ELEKTRO JAYA⚡⚡⚡</div>
+</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 {
@@ -249,6 +265,8 @@ async function loadLib(){
       if(p.length>=3){const x=g[m][p[1]]??={n:0,pdf:null};x.n++;if(!x.pdf&&/\.pdf$/i.test(e.path))x.pdf=e.path}
     }
     groups=g;renderLib();fillMk();
+    const nm=Object.values(groups).filter(o=>Object.keys(o).length).length,nl=Object.values(groups).reduce((a,o)=>a+Object.keys(o).length,0);
+$('stat').textContent=nl?`${nl} laprak · ${nm} mata kuliah · dan masih bertambah ❤️⭐`:'';
   }catch(e){$('lib').innerHTML=`<p class="err">Gagal memuat: ${esc(e.status===404?'repo tidak ditemukan (atau token tidak punya akses).':e.message)}</p>`}
 }
 
