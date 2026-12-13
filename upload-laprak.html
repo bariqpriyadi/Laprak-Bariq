@@ -260,7 +260,7 @@ async function loadLib(){
     for(const e of t.tree){
       if(e.type!=='blob')continue;
       const p=e.path.split('/');
-      if(p.length<2||p[0].startsWith('.')||p[0].startsWith('_'))continue;
+      if(p.length<2||p[0].startsWith('.')||p[0].startsWith('_')||p[0]==='data')continue;
       const m=p[0];g[m]??={};
       if(p.length>=3){const x=g[m][p[1]]??={n:0,pdf:null};x.n++;if(!x.pdf&&/\.pdf$/i.test(e.path))x.pdf=e.path}
     }

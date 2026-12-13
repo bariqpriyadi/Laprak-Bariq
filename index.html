@@ -28,6 +28,8 @@ button,.btn{font:700 15px Overpass,sans-serif;min-height:44px;padding:0 14px;bor
 button.pri{background:var(--acc);color:#0b0f1a}
 button:disabled{opacity:.6;cursor:wait}
 input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.fakta{background:linear-gradient(90deg,rgb(255 214 10 / .12),transparent);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:12px 16px;margin-bottom:18px}
+.fakta b{color:var(--acc)}.fakta small{color:var(--mut)}.fakta p{margin:4px 0 0}
 .mk{margin-top:26px}
 .mk h2{font-size:22px;margin:0 0 10px;display:flex;align-items:baseline;gap:10px}
 .mk h2 small{font-size:14px;color:var(--mut);font-weight:400}
@@ -69,6 +71,7 @@ footer p{margin:0 0 6px}
 </div></header>
 
 <main class="wrap">
+  <div id="fakta" class="fakta" hidden><b>⚡ Fakta elektro hari ini</b> <small id="fHari"></small><p id="fTeks"></p></div>
   <div id="home">
     <input type="search" id="q" placeholder="Cari mata kuliah atau laprak…" aria-label="Cari laprak">
     <div id="lib"><p class="muted">Memuat arsip…</p></div>
@@ -117,7 +120,7 @@ function build(tree){
   for(const e of tree){
     if(e.type!=='blob')continue;
     const p=e.path.split('/');
-    if(p.length<3||p[0].startsWith('.')||p[0].startsWith('_'))continue;
+    if(p.length<3||p[0].startsWith('.')||p[0].startsWith('_')||p[0]==='data')continue;
     const m=p[0],l=p[1];
     const x=(g[m]??={})[l]??={files:[],pdf:null,tex:null};
     x.files.push({path:e.path,rel:p.slice(2).join('/'),size:e.size||0});
@@ -219,6 +222,8 @@ $('copy').addEventListener('click',async()=>{
   catch{window.prompt?.('Salin link ini:',url)}
   setTimeout(()=>$('copy').textContent='Salin link',2000);
 });
+
+fetch(raw('data/harian.json')).then(r=>r.ok?r.json():null).then(d=>{const h=d?.riwayat?.[0];if(!h)return;$('fTeks').textContent=h.fakta;$('fHari').textContent=`· hari ke-${h.hari_ke}`;$('fakta').hidden=false}).catch(()=>{});
 
 (async()=>{
   try{

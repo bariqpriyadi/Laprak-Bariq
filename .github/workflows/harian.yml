@@ -1,0 +1,36 @@
+name: Fakta elektro harian
+
+on:
+  schedule:
+    - cron: '17 2 * * *'   # setiap hari sekitar pukul 09.17 WIB
+  workflow_dispatch:        # bisa juga dijalankan manual dari tab Actions
+
+permissions:
+  contents: write
+
+concurrency: harian
+
+jobs:
+  commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pilih fakta hari ini
+        run: node .github/scripts/harian.js
+
+      - name: Commit dan push
+        env:
+          OWNER: ${{ github.repository_owner }}
+          OWNER_ID: ${{ github.repository_owner_id }}
+        run: |
+          # Email noreply GitHub milik pemilik repo, supaya commit terhitung sebagai contribution
+          git config user.name "$OWNER"
+          git config user.email "${OWNER_ID}+${OWNER}@users.noreply.github.com"
+          git add data/harian.json
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan."
+            exit 0
+          fi
+          git commit -m "Fakta elektro harian $(TZ=Asia/Jakarta date +%F)"
+          git push
