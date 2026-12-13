@@ -3,15 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#bfe3ee">
-<title>Laprak Bariq</title>
+<meta name="theme-color" content="#0b0f1a">
+<title>Laprak Bariq ⚡</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--sea:light-dark(#bfe3ee,#123441);--ink:light-dark(#13242e,#e8f0f2);--mut:light-dark(#4d5e66,#9fb3bb);--line:light-dark(#d5d9cf,#24414d);--acc:#d6127e;--br:light-dark(#a8551b,#e39a5f);--card:light-dark(#ffffff,#102630)}
+:root{color-scheme:dark;--bg:#0b0f1a;--sea:#1b2a4a;--ink:#e9eef7;--mut:#94a3c0;--line:#26324d;--acc:#ffd60a;--br:#3ad1ff;--card:#121a2b;--red:#ff6b6b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
-header{background:var(--sea);padding:28px 16px 20px}
+header{background:radial-gradient(120% 140% at 0% 0%,#22345c 0%,#0b0f1a 70%);border-bottom:2px solid var(--acc);padding:30px 16px 22px}
+.chant{font-weight:800;color:var(--acc);letter-spacing:.02em;font-size:clamp(17px,2.6vw,22px);margin:6px 0 10px!important;text-shadow:0 0 18px rgb(255 214 10 / .35)}
+.doa{margin-top:8px!important;font-size:14px;color:var(--br)!important}
+h1 span{color:var(--acc)}
 header div,main{max-width:1100px;margin:0 auto}
 h1{font-size:clamp(28px,5vw,46px);line-height:1.05;margin:0 0 8px;font-weight:800}
 header p{margin:0;color:var(--mut);max-width:62ch}
@@ -32,7 +35,7 @@ input[type=text],input[type=password],select{width:100%;font:16px Overpass,sans-
 input:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,#drop:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 input[type=checkbox]{width:20px;height:20px;margin-top:2px;accent-color:var(--acc);flex:none}
 button{font:800 16px Overpass,sans-serif;min-height:44px;border:0;border-radius:10px;cursor:pointer}
-#go{width:100%;margin-top:16px;min-height:52px;font-size:17px;background:var(--acc);color:#fff}
+#go{width:100%;margin-top:16px;min-height:52px;font-size:17px;background:var(--acc);color:#0b0f1a}
 #go:disabled{background:var(--line);color:var(--mut);cursor:not-allowed}
 .sm{min-height:36px;padding:0 12px;font-size:14px;background:var(--sea);color:var(--ink)}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
@@ -52,7 +55,7 @@ details.box[open]{padding-bottom:12px}
 #list li span:last-child{color:var(--mut);flex:none}
 #log{font:13px/1.5 ui-monospace,monospace;white-space:pre-wrap;background:var(--bg);border-radius:8px;padding:10px;max-height:200px;overflow:auto;margin-top:12px}
 #log:empty{display:none}
-.ok{color:light-dark(#1d7a3a,#6fd68f);font-weight:600}.err{color:var(--acc);font-weight:600}
+.ok{color:#6fd68f;font-weight:600}.err{color:var(--red);font-weight:600}
 a{color:var(--acc)}
 #lib details{border-top:1px solid var(--line)}
 #lib details:first-child{border-top:0}
@@ -75,8 +78,10 @@ a{color:var(--acc)}
 </head>
 <body>
 <header><div>
-<h1>Laprak Bariq</h1>
-<p>Upload zip dari Overleaf (Menu → Download → Source), pilih mata kuliahnya, lalu Push. Semua laprak tersimpan rapi per mata kuliah di GitHub.</p>
+<h1>Laprak Bariq <span>⚡</span></h1>
+<p class="chant">SETRUM, SETRUM, SETRUM, ELEKTRO JAYA⚡⚡⚡</p>
+<p id="quip">Bariq sangat senang mengerjakan laprak ❤️⭐ (katanya sih)</p>
+<p class="doa">Bismillah semoga S.T. wkwkwkwk</p>
 </div></header>
 <main>
 <section>
@@ -143,6 +148,9 @@ const $=id=>document.getElementById(id);
 const JUNK=/\.(aux|log|out|toc|lof|lot|fls|fdb_latexmk|synctex\.gz|synctex|bbl|blg|bcf|run\.xml|nav|snm|vrb|xdv|dvi)$/i;
 const SKIP=/(^|\/)(__MACOSX|\.DS_Store|Thumbs\.db|\.git)(\/|$)/;
 let files=[],groups={},branchNow='main';
+const QUIPS=['Bariq sangat senang mengerjakan laprak ❤️⭐ (katanya sih)','Laprak: karena tidur itu overrated ❤️⭐','Deadline 23.59, mulai ngerjain 23.00. Profesional ❤️⭐','Data nggak sesuai teori? Tenang, namanya juga galat ❤️⭐','Satu laprak selesai, sepuluh laprak menunggu ❤️⭐','Asisten praktikum pasti terharu baca laprak ini ❤️⭐','Hidup Bariq: praktikum, laprak, revisi, ulangi ❤️⭐'];
+const DONE=['Satu laprak beres. Bariq makin bahagia ❤️⭐ (bohong)','Mantap, tinggal nunggu revisi dari asisten ❤️⭐','Contribution hijau +1, kewarasan −1 ❤️⭐','Laprak terkirim. Saatnya tidur… eh, masih ada laprak lain ❤️⭐'];
+$('quip').textContent=QUIPS[Math.floor(Math.random()*QUIPS.length)];
 
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
 if(store.get('lp_token')){$('token').value=store.get('lp_token');$('remember').checked=true}
@@ -213,7 +221,7 @@ function fillMk(){
 function renderLib(){
   const R=repoName();
   const ms=Object.keys(groups).sort((a,b)=>a.localeCompare(b));
-  if(!ms.length){$('lib').innerHTML='<p class="muted">Belum ada laprak. Upload yang pertama!</p>';return}
+  if(!ms.length){$('lib').innerHTML='<p class="muted">Belum ada laprak. Nikmati masa tenang ini selagi bisa ❤️⭐</p>';return}
   $('lib').innerHTML=ms.map(m=>{
     const ls=Object.keys(groups[m]).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
     return `<details open><summary><b>${esc(nice(m))}</b><span>${ls.length} laprak</span></summary><ul>${ls.map(l=>{
@@ -297,6 +305,7 @@ async function push(){
     const c=await gh(`/repos/${R}/git/commits`,{method:'POST',body:{message:msg,tree:tree.sha,parents:[parent]}});
     await gh(`/repos/${R}/git/refs/heads/${branch}`,{method:'PATCH',body:{sha:c.sha}});
     log(`Berhasil! Tersimpan di ${pre} (commit ${c.sha.slice(0,7)}).`,'ok');
+    log(DONE[Math.floor(Math.random()*DONE.length)]);
     const a=document.createElement('a');a.href=c.html_url||`https://github.com/${R}/commit/${c.sha}`;a.target='_blank';a.rel='noopener';a.textContent='Lihat commit di GitHub →';
     $('log').append(a);
     files=[];$('lp').value='';$('msg').value='';
