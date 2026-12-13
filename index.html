@@ -3,10 +3,219 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Laprak Bariq</title>
-<meta http-equiv="refresh" content="0; url=upload-laprak.html">
+<meta name="theme-color" content="#0b0f1a">
+<title>Arsip Laprak Bariq ⚡</title>
+<meta name="description" content="Arsip laporan praktikum Bariq, dikelompokkan per mata kuliah. Bisa di-preview dan diunduh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0f1a;--sea:#1b2a4a;--ink:#e9eef7;--mut:#94a3c0;--line:#26324d;--acc:#ffd60a;--br:#3ad1ff;--card:#121a2b;--red:#ff6b6b}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:16px}
+header{background:radial-gradient(120% 140% at 0% 0%,#22345c 0%,#0b0f1a 70%);border-bottom:2px solid var(--acc);padding:30px 0 22px}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.05;margin:0 0 6px;font-weight:800}
+h1 span{color:var(--acc)}
+header p{margin:0;color:var(--mut);max-width:66ch}
+.chant{font-weight:800;color:var(--acc)!important;letter-spacing:.02em;font-size:clamp(17px,2.6vw,22px);margin:6px 0 10px!important;text-shadow:0 0 18px rgb(255 214 10 / .35)}
+.doa{margin-top:8px!important;font-size:14px;color:var(--br)!important}
+main{padding-block:22px 40px}
+a{color:var(--acc)}
+.muted{color:var(--mut)}.err{color:var(--red);font-weight:600}
+input[type=search]{width:100%;font:16px Overpass,sans-serif;padding:12px 14px;min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+button,.btn{font:700 15px Overpass,sans-serif;min-height:44px;padding:0 14px;border:0;border-radius:10px;cursor:pointer;background:var(--sea);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button.pri{background:var(--acc);color:#0b0f1a}
+button:disabled{opacity:.6;cursor:wait}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.mk{margin-top:26px}
+.mk h2{font-size:22px;margin:0 0 10px;display:flex;align-items:baseline;gap:10px}
+.mk h2 small{font-size:14px;color:var(--mut);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;min-height:110px;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.card:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.card b{font-size:18px;line-height:1.25}
+.card span{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.tag{background:var(--sea);color:var(--ink);border-radius:6px;padding:1px 8px}
+.tag.pdf{background:var(--acc);color:#0b0f1a;font-weight:700}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ttl{flex:1 1 220px;line-height:1.25}
+.ttl small{display:block;color:var(--mut);font-size:13px}
+.ttl b{font-size:20px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+#vBody{padding-top:16px}
+canvas.page{display:block;width:100%;height:auto;background:#fff;border-radius:6px;margin:0 auto 14px;box-shadow:0 6px 24px rgb(0 0 0 / .4)}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:13px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.note{background:var(--card);border-left:4px solid var(--acc);border-radius:8px;padding:12px 14px;margin-bottom:14px}
+.files{list-style:none;padding:0;margin:0 0 14px;font-size:14px;color:var(--mut)}
+footer{padding-block:20px 40px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:600px){.bar{position:static}.acts{width:100%}.acts>*{flex:1 1 auto;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
 </head>
 <body>
-<p><a href="upload-laprak.html">Buka aplikasi upload laprak</a></p>
+<header><div class="wrap">
+<h1>Arsip Laprak Bariq <span>⚡</span></h1>
+<p class="chant">SETRUM, SETRUM, SETRUM, ELEKTRO JAYA⚡⚡⚡</p>
+<p>Buat adik tingkat: silakan dijadikan referensi ❤️⭐ Jangan copas mentah-mentah ya, asisten praktikum juga bisa baca.</p>
+<p class="doa">Bismillah semoga S.T. wkwkwkwk</p>
+</div></header>
+
+<main class="wrap">
+  <div id="home">
+    <input type="search" id="q" placeholder="Cari mata kuliah atau laprak…" aria-label="Cari laprak">
+    <div id="lib"><p class="muted">Memuat arsip…</p></div>
+  </div>
+  <div id="view" hidden>
+    <div class="bar">
+      <button type="button" id="back">← Kembali</button>
+      <div class="ttl"><small id="vMk"></small><b id="vLp"></b></div>
+      <div class="acts">
+        <button type="button" class="pri" id="dlPdf">Unduh PDF</button>
+        <button type="button" id="dlZip">Unduh ZIP</button>
+        <button type="button" id="copy">Salin link</button>
+        <a class="btn" id="gh" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div id="vBody"></div>
+  </div>
+</main>
+
+<footer><div class="wrap">Dibuat dengan penuh cinta dan sedikit kurang tidur ❤️⭐ · <a href="upload-laprak.html">Upload laprak (khusus Bariq)</a></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+{
+const R='bariqpriyadi/Laprak-Bariq',BR='main';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const enc=p=>p.split('/').map(encodeURIComponent).join('/');
+const nice=s=>s.replace(/[-_]+/g,' ');
+const raw=p=>`https://raw.githubusercontent.com/${R}/${BR}/${enc(p)}`;
+const kb=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(0)+' KB':(n/1048576).toFixed(1)+' MB';
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+let groups={},cur=null,ticket=0;
+
+function build(tree){
+  const g={};
+  for(const e of tree){
+    if(e.type!=='blob')continue;
+    const p=e.path.split('/');
+    if(p.length<3||p[0].startsWith('.')||p[0].startsWith('_'))continue;
+    const m=p[0],l=p[1];
+    const x=(g[m]??={})[l]??={files:[],pdf:null,tex:null};
+    x.files.push({path:e.path,rel:p.slice(2).join('/'),size:e.size||0});
+  }
+  for(const m in g)for(const l in g[m]){
+    const x=g[m][l],pdfs=x.files.filter(f=>/\.pdf$/i.test(f.path)),texs=x.files.filter(f=>/\.tex$/i.test(f.path));
+    x.pdf=(pdfs.find(f=>/(^|\/)(main|output)\.pdf$/i.test(f.rel))||pdfs.find(f=>!f.rel.includes('/'))||pdfs[0]||null);
+    x.tex=(texs.find(f=>/^main\.tex$/i.test(f.rel))||texs.find(f=>!f.rel.includes('/'))||texs[0]||null);
+  }
+  return g;
+}
+
+function renderLib(){
+  const q=$('q').value.trim().toLowerCase();
+  const ms=Object.keys(groups).sort((a,b)=>a.localeCompare(b));
+  const html=ms.map(m=>{
+    const ls=Object.keys(groups[m]).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}))
+      .filter(l=>!q||(nice(m)+' '+nice(l)).toLowerCase().includes(q));
+    if(!ls.length)return'';
+    return `<section class="mk"><h2>${esc(nice(m))} <small>${ls.length} laprak</small></h2><div class="grid">${ls.map(l=>{
+      const x=groups[m][l];
+      return `<button type="button" class="card" data-m="${esc(m)}" data-l="${esc(l)}"><b>${esc(nice(l))}</b><span>${x.pdf?'<i class="tag pdf">PDF</i>':''}<i class="tag">${x.files.length} file</i></span></button>`}).join('')}</div></section>`}).join('');
+  $('lib').innerHTML=html||(ms.length?'<p class="muted">Tidak ada laprak yang cocok.</p>':'<p class="muted">Arsipnya masih kosong. Bariq lagi sibuk praktikum ❤️⭐</p>');
+}
+
+function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+async function getBuf(p){const r=await fetch(raw(p));if(!r.ok)throw new Error('Gagal mengambil '+p);return r.arrayBuffer()}
+async function pool(items,n,fn){let i=0;const run=async()=>{while(i<items.length){const k=i++;await fn(items[k],k)}};await Promise.all(Array.from({length:Math.min(n,items.length)},run))}
+
+async function showPdf(x,my){
+  $('vBody').innerHTML='<p class="muted">Memuat PDF…</p>';
+  if(!window.pdfjsLib){$('vBody').innerHTML=`<p class="note">Preview tidak bisa dimuat. Pakai tombol Unduh PDF.</p>`;return}
+  const pdf=await pdfjsLib.getDocument({url:raw(x.pdf.path)}).promise;
+  if(my!==ticket)return;
+  $('vBody').innerHTML='';
+  const w=$('vBody').clientWidth,dpr=Math.min(window.devicePixelRatio||1,2);
+  for(let i=1;i<=pdf.numPages;i++){
+    if(my!==ticket)return;
+    const pg=await pdf.getPage(i);
+    const vp=pg.getViewport({scale:Math.min(w,900)/pg.getViewport({scale:1}).width*dpr});
+    const c=document.createElement('canvas');c.className='page';c.width=vp.width;c.height=vp.height;c.style.maxWidth='900px';
+    c.setAttribute('aria-label',`Halaman ${i} dari ${pdf.numPages}`);
+    $('vBody').append(c);
+    await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+  }
+}
+
+async function showTex(x,my){
+  const list=`<ul class="files">${x.files.map(f=>`<li>${esc(f.rel)} · ${kb(f.size)}</li>`).join('')}</ul>`;
+  $('vBody').innerHTML=`<div class="note">Belum ada PDF untuk laprak ini, jadi yang ditampilkan source LaTeX-nya. Unduh ZIP lalu upload ke Overleaf untuk meng-compile.</div>${list}<p class="muted">Memuat…</p>`;
+  if(!x.tex){$('vBody').lastElementChild.remove();return}
+  const t=new TextDecoder().decode(await getBuf(x.tex.path));
+  if(my!==ticket)return;
+  $('vBody').lastElementChild.outerHTML=`<p><b>${esc(x.tex.rel)}</b></p><pre></pre>`;
+  $('vBody').querySelector('pre').textContent=t;
+}
+
+function open(m,l,push){
+  const x=groups[m]?.[l];if(!x)return close(false);
+  cur={m,l,x};const my=++ticket;
+  $('home').hidden=true;$('view').hidden=false;
+  $('vMk').textContent=nice(m);$('vLp').textContent=nice(l);
+  document.title=`${nice(l)} · ${nice(m)} · Laprak Bariq ⚡`;
+  $('dlPdf').hidden=!x.pdf;
+  $('gh').href=`https://github.com/${R}/tree/${BR}/${enc(m+'/'+l)}`;
+  if(push)history.pushState(null,'','?l='+encodeURIComponent(m+'/'+l));
+  scrollTo(0,0);
+  (x.pdf?showPdf(x,my):showTex(x,my)).catch(e=>{if(my===ticket)$('vBody').innerHTML=`<p class="err">Gagal memuat: ${esc(e.message)}</p>`});
+}
+function close(push){
+  ticket++;cur=null;$('view').hidden=true;$('home').hidden=false;$('vBody').innerHTML='';
+  document.title='Arsip Laprak Bariq ⚡';
+  if(push)history.pushState(null,'',location.pathname);
+}
+function route(){
+  const v=new URLSearchParams(location.search).get('l');
+  if(v){const [m,...rest]=v.split('/');open(m,rest.join('/'),false)}else close(false);
+}
+
+async function withBtn(btn,fn){
+  const t=btn.textContent;btn.disabled=true;
+  try{await fn(s=>btn.textContent=s)}catch(e){btn.textContent='Gagal, coba lagi';setTimeout(()=>btn.textContent=t,2500);btn.disabled=false;return}
+  btn.textContent=t;btn.disabled=false;
+}
+
+$('lib').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(c.dataset.m,c.dataset.l,true)});
+$('q').addEventListener('input',renderLib);
+$('back').addEventListener('click',()=>close(true));
+addEventListener('popstate',route);
+$('dlPdf').addEventListener('click',()=>{const {l,x}=cur;withBtn($('dlPdf'),async s=>{s('Mengunduh…');save(new Blob([await getBuf(x.pdf.path)],{type:'application/pdf'}),`${l}.pdf`)})});
+$('dlZip').addEventListener('click',()=>{const {m,l,x}=cur;withBtn($('dlZip'),async s=>{
+  const z=new JSZip();let n=0;
+  await pool(x.files,4,async f=>{z.file(f.rel,await getBuf(f.path));s(`Mengunduh ${++n}/${x.files.length}`)});
+  s('Membuat ZIP…');save(await z.generateAsync({type:'blob'}),`${m}-${l}.zip`);
+})});
+$('copy').addEventListener('click',async()=>{
+  const url=location.origin+location.pathname+'?l='+encodeURIComponent(cur.m+'/'+cur.l);
+  try{await navigator.clipboard.writeText(url);$('copy').textContent='Tersalin ✓'}
+  catch{window.prompt?.('Salin link ini:',url)}
+  setTimeout(()=>$('copy').textContent='Salin link',2000);
+});
+
+(async()=>{
+  try{
+    const r=await fetch(`https://api.github.com/repos/${R}/git/trees/${BR}?recursive=1`,{headers:{Accept:'application/vnd.github+json'}});
+    if(!r.ok)throw new Error(r.status===403||r.status===429?'batas akses GitHub tercapai, coba lagi beberapa menit lagi.':'HTTP '+r.status);
+    groups=build((await r.json()).tree);
+    renderLib();route();
+  }catch(e){$('lib').innerHTML=`<p class="err">Gagal memuat arsip: ${esc(e.message)}</p>`}
+})();
+}
+</script>
 </body>
 </html>

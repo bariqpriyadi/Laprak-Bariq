@@ -10,6 +10,7 @@
 <style>
 :root{color-scheme:dark;--bg:#0b0f1a;--sea:#1b2a4a;--ink:#e9eef7;--mut:#94a3c0;--line:#26324d;--acc:#ffd60a;--br:#3ad1ff;--card:#121a2b;--red:#ff6b6b}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
 header{background:radial-gradient(120% 140% at 0% 0%,#22345c 0%,#0b0f1a 70%);border-bottom:2px solid var(--acc);padding:30px 16px 22px}
 .chant{font-weight:800;color:var(--acc);letter-spacing:.02em;font-size:clamp(17px,2.6vw,22px);margin:6px 0 10px!important;text-shadow:0 0 18px rgb(255 214 10 / .35)}
@@ -81,7 +82,7 @@ a{color:var(--acc)}
 <h1>Laprak Bariq <span>⚡</span></h1>
 <p class="chant">SETRUM, SETRUM, SETRUM, ELEKTRO JAYA⚡⚡⚡</p>
 <p id="quip">Bariq sangat senang mengerjakan laprak ❤️⭐ (katanya sih)</p>
-<p class="doa">Bismillah semoga S.T. wkwkwkwk</p>
+<p class="doa">Bismillah semoga S.T. wkwkwkwk · <a href="./">Lihat arsip publik →</a></p>
 </div></header>
 <main>
 <section>
@@ -101,7 +102,7 @@ a{color:var(--acc)}
     <div>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 17v-6"/><path d="m9 13 3-3 3 3"/></svg>
       <b><span class="mouse">Taruh file .zip di sini</span><span class="touch">Ketuk untuk memilih .zip</span></b>
-      <small><span class="mouse">atau klik untuk memilih. </span>File .tex dan gambar juga bisa langsung.</small>
+      <small><span class="mouse">atau klik untuk memilih. </span>Sertakan juga PDF-nya (Overleaf: tombol unduh PDF) supaya bisa di-preview di arsip.</small>
     </div>
   </div>
   <input type="file" id="pick" accept=".zip,.tex,.bib,.cls,.sty,.png,.jpg,.jpeg,.pdf,.eps,.svg,.txt,.csv" multiple hidden>
@@ -226,7 +227,7 @@ function renderLib(){
     const ls=Object.keys(groups[m]).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
     return `<details open><summary><b>${esc(nice(m))}</b><span>${ls.length} laprak</span></summary><ul>${ls.map(l=>{
       const x=groups[m][l],base=`https://github.com/${enc(R)}`;
-      return `<li><span>${esc(nice(l))}<small>${x.n} file</small></span><span class="acts"><a href="${base}/tree/${enc(branchNow)}/${enc(m+'/'+l)}" target="_blank" rel="noopener">Lihat</a>${x.pdf?`<a href="${base}/blob/${enc(branchNow)}/${enc(x.pdf)}" target="_blank" rel="noopener">PDF</a>`:''}<button type="button" class="sm" data-m="${esc(m)}" data-l="${esc(l)}">Perbarui</button></span></li>`}).join('')||'<li class="muted">Belum ada laprak di sini</li>'}</ul></details>`}).join('');
+      return `<li><span>${esc(nice(l))}<small>${x.n} file</small></span><span class="acts"><a href="./?l=${encodeURIComponent(m+'/'+l)}" target="_blank" rel="noopener">Preview</a><a href="${base}/tree/${enc(branchNow)}/${enc(m+'/'+l)}" target="_blank" rel="noopener">Lihat</a><button type="button" class="sm" data-m="${esc(m)}" data-l="${esc(l)}">Perbarui</button></span></li>`}).join('')||'<li class="muted">Belum ada laprak di sini</li>'}</ul></details>`}).join('');
 }
 
 async function loadLib(){
