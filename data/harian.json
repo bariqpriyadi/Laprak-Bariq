@@ -1,6 +1,11 @@
 {
  "riwayat": [
   {
+   "tanggal": "2026-12-17",
+   "hari_ke": 4,
+   "fakta": "Energi yang tersimpan di kapasitor: E = ½ C V²."
+  },
+  {
    "tanggal": "2026-12-16",
    "hari_ke": 3,
    "fakta": "Sinyal listrik merambat di kabel mendekati kecepatan cahaya, tapi elektronnya sendiri bergerak sangat lambat: hanya sepersekian milimeter per detik."
