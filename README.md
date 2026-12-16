@@ -54,7 +54,7 @@ vendor/             # library JSZip dan pdf.js (disimpan sendiri)
 
 ## 🤖 Fakta elektro harian
 
-Setiap hari sekitar pukul **09.17 WIB**, GitHub Actions otomatis:
+Setiap hari (dicoba tiap 3 jam, mulai 01.17 WIB), GitHub Actions otomatis:
 
 1. memilih satu fakta dari `data/fakta.json` (fakta tidak diulang sampai semuanya sudah keluar),
 2. menyimpannya ke `data/harian.json`,

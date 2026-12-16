@@ -2,13 +2,19 @@ name: Fakta elektro harian
 
 on:
   schedule:
-    - cron: '17 2 * * *'   # setiap hari sekitar pukul 09.17 WIB
+    # Dicoba setiap 3 jam (01.17, 04.17, 07.17, ... WIB) karena jadwal GitHub
+    # sering telat berjam-jam. Skripnya hanya membuat satu commit per tanggal WIB.
+    - cron: '17 */3 * * *'
   workflow_dispatch:        # bisa juga dijalankan manual dari tab Actions
 
 permissions:
   contents: write
 
 concurrency: harian
+
+env:
+  # Waktu commit dicatat dalam WIB, supaya kotak contribution jatuh di tanggal yang benar
+  TZ: Asia/Jakarta
 
 jobs:
   commit:
