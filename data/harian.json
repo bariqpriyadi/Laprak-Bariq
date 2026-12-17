@@ -1,6 +1,11 @@
 {
  "riwayat": [
   {
+   "tanggal": "2026-12-18",
+   "hari_ke": 5,
+   "fakta": "Energi yang tersimpan di induktor: E = ½ L I²."
+  },
+  {
    "tanggal": "2026-12-17",
    "hari_ke": 4,
    "fakta": "Energi yang tersimpan di kapasitor: E = ½ C V²."
