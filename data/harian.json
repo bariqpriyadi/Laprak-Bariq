@@ -1,6 +1,11 @@
 {
  "riwayat": [
   {
+   "tanggal": "2026-12-20",
+   "hari_ke": 7,
+   "fakta": "Listrik ditransmisikan jarak jauh dengan tegangan sangat tinggi supaya arusnya kecil, sehingga rugi daya I²R di kabel juga kecil."
+  },
+  {
    "tanggal": "2026-12-19",
    "hari_ke": 6,
    "fakta": "Amerika Serikat memakai listrik 120 V dengan frekuensi 60 Hz, beda dengan Indonesia."
