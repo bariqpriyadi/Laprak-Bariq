@@ -1,6 +1,11 @@
 {
  "riwayat": [
   {
+   "tanggal": "2026-12-26",
+   "hari_ke": 13,
+   "fakta": "Jangan pernah mengukur tegangan stopkontak dengan multimeter di mode ampere. Itu sama saja membuat korsleting."
+  },
+  {
    "tanggal": "2026-12-25",
    "hari_ke": 12,
    "fakta": "Baterai lithium-ion mengantar Goodenough, Whittingham, dan Yoshino meraih Nobel Kimia 2019."
