@@ -1,6 +1,11 @@
 {
  "riwayat": [
   {
+   "tanggal": "2026-12-27",
+   "hari_ke": 14,
+   "fakta": "Satu byte terdiri dari 8 bit, dan satu nibble terdiri dari 4 bit."
+  },
+  {
    "tanggal": "2026-12-26",
    "hari_ke": 13,
    "fakta": "Jangan pernah mengukur tegangan stopkontak dengan multimeter di mode ampere. Itu sama saja membuat korsleting."
