@@ -1,6 +1,11 @@
 {
  "riwayat": [
   {
+   "tanggal": "2027-01-01",
+   "hari_ke": 19,
+   "fakta": "Tegangan 220 V di stopkontak itu nilai RMS. Nilai puncaknya sekitar 311 V (220 × √2)."
+  },
+  {
    "tanggal": "2026-12-31",
    "hari_ke": 18,
    "fakta": "Frekuensi 50 Hz berarti arah arus bolak-balik berubah 100 kali setiap detik."
